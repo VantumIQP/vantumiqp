@@ -445,7 +445,7 @@ function ExploreViewContainer(props: ExploreViewContainerProps) {
   // fallback: a direct page load already has the server-rendered name in it.
   useEffect(
     () => () => {
-      document.title = theme?.brandAppName || theme?.brandLogoAlt || 'Superset';
+      document.title = theme?.brandAppName || theme?.brandLogoAlt || 'VantumIQP';
     },
     [theme?.brandAppName, theme?.brandLogoAlt],
   );

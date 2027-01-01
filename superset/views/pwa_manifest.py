@@ -63,8 +63,8 @@ def _build_manifest(application_root: str, static_assets_prefix: str) -> dict[st
     root = _normalize_app_root(application_root)
     static_prefix = static_assets_prefix.rstrip("/")
     return {
-        "name": "Apache Superset",
-        "short_name": "Superset",
+        "name": "VantumIQP",
+        "short_name": "VantumIQP",
         "description": "Modern data exploration and visualization platform",
         "start_url": f"{root}/welcome/",
         "scope": f"{root}/",
@@ -105,7 +105,7 @@ def _build_manifest(application_root: str, static_assets_prefix: str) -> dict[st
                 "sizes": "1280x720",
                 "type": "image/png",
                 "form_factor": "wide",
-                "label": "Apache Superset Dashboard",
+                "label": "VantumIQP Dashboard",
             },
             {
                 "src": (
@@ -114,7 +114,7 @@ def _build_manifest(application_root: str, static_assets_prefix: str) -> dict[st
                 "sizes": "540x720",
                 "type": "image/png",
                 "form_factor": "narrow",
-                "label": "Apache Superset Mobile View",
+                "label": "VantumIQP Mobile View",
             },
         ],
         "file_handlers": [

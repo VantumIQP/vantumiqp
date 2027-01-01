@@ -446,13 +446,13 @@ AUTH_PASSWORD_COMMON_BLOCKLIST: list[str] = []
 # GLOBALS FOR APP Builder
 # ------------------------------
 # Uncomment to setup Your App name
-APP_NAME = "Superset"
+APP_NAME = "VantumIQP"
 
 # Specify the App icon
 # NOTE: This variable is used to populate THEME_DEFAULT. If you override this in
 # superset_config.py, you must also override THEME_DEFAULT to see the change,
 # or set THEME_DEFAULT["token"]["brandLogoUrl"] directly.
-APP_ICON = "/static/assets/images/superset-logo-horiz.png"
+APP_ICON = "/static/assets/images/vantumiqp_logo.png"
 
 # Specify where clicking the logo would take the user
 # Default value of None will take you to '/superset/welcome'
@@ -467,11 +467,11 @@ HIDE_NAVBAR_LOGO: bool = False
 
 # Specify tooltip that should appear when hovering over the App Icon/Logo
 # NOTE: This variable is deprecated and not used in the new theme system.
-LOGO_TOOLTIP = ""
+LOGO_TOOLTIP = "VantumIQP"
 
 # Specify any text that should appear to the right of the logo
 # NOTE: This variable is deprecated and not used in the new theme system.
-LOGO_RIGHT_TEXT: Callable[[], str] | str = ""
+LOGO_RIGHT_TEXT: Callable[[], str] | str = "VantumIQP"
 
 # APP_ICON_WIDTH is deprecated.
 # Use THEME_DEFAULT["token"]["brandLogoHeight"] instead (default: "24px").
@@ -1126,14 +1126,13 @@ _THEME_DEFAULT_BASE: Theme = {
         # Brand
         # Application name for window titles
         "brandAppName": APP_NAME,
-        "brandLogoAlt": "Apache Superset",
+        "brandLogoAlt": "VantumIQP",
         "brandLogoUrl": APP_ICON,
-        "brandLogoMargin": "18px 0",
+        "brandLogoMargin": "12px 0",
         "brandLogoHref": LOGO_TARGET_PATH or "/",
-        "brandLogoHeight": "24px",
+        "brandLogoHeight": "32px",
         # Spinner - Set this to use a custom GIF/image loader
-        # "brandSpinnerUrl": "/static/assets/images/loading.gif",
-        "brandSpinnerUrl": None,
+        "brandSpinnerUrl": "/static/assets/images/vantumiqp_loader.svg",
         "brandSpinnerSvg": None,
         # Default colors
         "colorPrimary": "#2893B3",  # NOTE: previous lighter primary color was #20a7c9 # noqa: E501
@@ -2617,7 +2616,7 @@ IMPALA_CANCEL_QUERY_ALLOW_INTERNAL_HOSTS: bool = False
 EMAIL_REPORTS_SUBJECT_PREFIX = "[Report] "
 
 # The text for call-to-action link in Alerts & Reports emails
-EMAIL_REPORTS_CTA = "Explore in Superset"
+EMAIL_REPORTS_CTA = "Explore in VantumIQP"
 
 # Slack API token for the superset reports, either string or callable
 SLACK_API_TOKEN: Callable[[], str] | str | None = None
