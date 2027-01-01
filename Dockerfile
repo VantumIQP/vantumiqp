@@ -404,3 +404,16 @@ USER root
 RUN uv pip install .[duckdb]
 USER superset
 CMD ["/app/docker/entrypoints/docker-ci.sh"]
+
+######################################################################
+# VantumIQP production image for multi-service Dokploy deployments
+######################################################################
+FROM superset AS vantumiqp
+USER root
+COPY --chown=superset:superset deploy/dokploy/superset_config.py /app/pythonpath/superset_config.py
+COPY --chmod=755 --chown=superset:superset deploy/dokploy/entrypoint.sh /app/deploy/dokploy/entrypoint.sh
+COPY --chmod=755 --chown=superset:superset deploy/dokploy/healthcheck.sh /app/deploy/dokploy/healthcheck.sh
+USER superset
+HEALTHCHECK --interval=30s --timeout=15s --start-period=300s --retries=5 \
+    CMD /app/deploy/dokploy/healthcheck.sh
+CMD ["/app/deploy/dokploy/entrypoint.sh"]
