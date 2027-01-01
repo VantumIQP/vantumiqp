@@ -179,6 +179,27 @@ WEBDRIVER_BASEURL_USER_FRIENDLY = os.getenv(
     "https://demo.vantumiqp.com/",
 )
 
+# MCP service settings (shared by web API keys and the dedicated MCP service)
+SUPERSET_WEBSERVER_ADDRESS = os.getenv(
+    "SUPERSET_WEBSERVER_ADDRESS",
+    WEBDRIVER_BASEURL_USER_FRIENDLY.rstrip("/"),
+)
+FAB_API_KEY_ENABLED = _env_bool("FAB_API_KEY_ENABLED", True)
+MCP_API_KEY_ENABLED = _env_bool("MCP_API_KEY_ENABLED", True)
+MCP_AUTH_ENABLED = _env_bool("MCP_AUTH_ENABLED", False)
+MCP_STATELESS_HTTP = _env_bool("MCP_STATELESS_HTTP", True)
+
+if MCP_AUTH_ENABLED:
+    MCP_JWT_ALGORITHM = os.getenv("MCP_JWT_ALGORITHM", "HS256")
+    MCP_JWT_ISSUER = os.getenv("MCP_JWT_ISSUER", SUPERSET_WEBSERVER_ADDRESS)
+    MCP_JWT_AUDIENCE = os.getenv("MCP_JWT_AUDIENCE", "vantumiqp-mcp")
+    if os.getenv("MCP_JWT_SECRET"):
+        MCP_JWT_SECRET: str | None = os.getenv("MCP_JWT_SECRET")
+    if os.getenv("MCP_JWKS_URI"):
+        MCP_JWKS_URI: str | None = os.getenv("MCP_JWKS_URI")
+    if os.getenv("MCP_JWT_PUBLIC_KEY"):
+        MCP_JWT_PUBLIC_KEY: str | None = os.getenv("MCP_JWT_PUBLIC_KEY")
+
 LOG_LEVEL = getattr(
     logging, os.getenv("SUPERSET_LOG_LEVEL", "INFO").upper(), logging.INFO
 )

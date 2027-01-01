@@ -152,11 +152,16 @@ case "${ROLE}" in
       -l "${CELERY_LOG_LEVEL:-INFO}" \
       -s /tmp/celerybeat-schedule
     ;;
+  mcp)
+    wait_for_schema
+    echo "[vantumiqp:mcp] Starting FastMCP service on 0.0.0.0:${MCP_PORT:-5008}..."
+    exec superset mcp run --host 0.0.0.0 --port "${MCP_PORT:-5008}"
+    ;;
   init)
     run_init
     ;;
   *)
-    echo "[vantumiqp] Unknown VANTUMIQP_ROLE='${ROLE}'. Expected: web, worker, beat, init." >&2
+    echo "[vantumiqp] Unknown VANTUMIQP_ROLE='${ROLE}'. Expected: web, worker, beat, mcp, init." >&2
     exit 1
     ;;
 esac

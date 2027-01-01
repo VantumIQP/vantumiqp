@@ -30,6 +30,9 @@ case "${ROLE}" in
   beat)
     test -f /tmp/celerybeat.pid && kill -0 "$(cat /tmp/celerybeat.pid)"
     ;;
+  mcp)
+    curl -fsS "http://localhost:${MCP_PORT:-5008}/health" > /dev/null
+    ;;
   *)
     exit 0
     ;;
